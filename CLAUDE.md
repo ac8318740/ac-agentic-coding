@@ -13,7 +13,8 @@ The marketplace holds no plugin code. Claude Code reads
   `acstack`, `open-designer-viewer`, and `agentic-retro` at `latest` in both catalogs.
 - **sticky-prompt-line** is Pi-only despite its retained legacy Git entry in the
   Claude catalog. It does not belong in the Codex catalog.
-- **ac-teams** is a Pi-only npm package listed in the README, not either catalog.
+- **ac-teams** and **pi-speed** are Pi-only npm packages listed in the README, not
+  either catalog.
 
 Develop and release each plugin in its own repository. Publish and verify the
 complete npm artifact before deploying its catalog changes. agentic-retro needs
