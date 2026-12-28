@@ -11,12 +11,13 @@ Plugins and Pi extensions for spec-driven development, design work, and agent er
 | [agentic-retro](https://github.com/ac8318740/agentic-retro) | Yes | Yes | Yes |
 | [sticky-prompt-line](https://github.com/ac8318740/sticky-prompt-line) | No | No | Yes |
 | [ac-teams](https://github.com/ac8318740/ac-teams) | No | No | Yes (Linux) |
+| [pi-speed](https://github.com/ac8318740/pi-speed) | No | No | Yes |
 
 Claude Code and Codex use separate catalogs in this repository. Both install ACStack, open-designer, and agentic-retro from npm. GitHub repository links identify the source projects; the catalog's `source` field controls installation.
 
 agentic-retro requires version 0.1.10 or later for npm plugin hooks. Version 0.1.9 includes skills and the CLI but omits automatic session capture and startup notices. Publish and verify the compatible release before deploying these catalog changes.
 
-Pi installs native packages from npm with `pi install npm:<package>`. `sticky-prompt-line` and `ac-teams` are Pi-only extensions. `open-designer` also ships `open-designer-viewer` for local browser previews.
+Pi installs native packages from npm with `pi install npm:<package>`. `sticky-prompt-line`, `ac-teams`, and `pi-speed` are Pi-only extensions. `open-designer` also ships `open-designer-viewer` for local browser previews.
 
 ## Claude Code install
 
@@ -34,7 +35,7 @@ Install any Claude Code plugin from this marketplace:
 /plugin install agentic-retro@ac-agentic-coding
 ```
 
-The catalogs select `latest` from `acstack`, `open-designer-viewer`, and `agentic-retro`. npm must be available. ACStack and agentic-retro include their CLI runtimes; open-designer includes its viewer launcher. Claude Code cannot install `sticky-prompt-line` or `ac-teams`.
+The catalogs select `latest` from `acstack`, `open-designer-viewer`, and `agentic-retro`. npm must be available. ACStack and agentic-retro include their CLI runtimes; open-designer includes its viewer launcher. Claude Code cannot install `sticky-prompt-line`, `ac-teams`, or `pi-speed`.
 
 ## Codex install
 
@@ -73,9 +74,10 @@ pi install npm:open-designer-viewer
 pi install npm:agentic-retro
 pi install npm:sticky-prompt-line
 pi install npm:ac-teams
+pi install npm:pi-speed
 ```
 
-`@tintinweb/pi-subagents` provides a subagent runtime for ACStack. `ac-teams` provides persistent Pi agent teams on Linux; follow its guide for supported Node and Pi versions. The other packages do not need a subagent runtime.
+`@tintinweb/pi-subagents` provides a subagent runtime for ACStack. `ac-teams` provides persistent Pi agent teams on Linux; follow its guide for supported Node and Pi versions. `pi-speed` toggles fast mode for Claude and OpenAI models. The other packages do not need a subagent runtime.
 
 The native `agentic-retro` package includes its CLI. Do not also run the legacy `agentic-retro install-pi` installer.
 
@@ -90,6 +92,7 @@ Each plugin lives in its own repository. Follow its guide for setup and requirem
 - [agentic-retro](https://github.com/ac8318740/agentic-retro#install)
 - [sticky-prompt-line](https://github.com/ac8318740/sticky-prompt-line#readme)
 - [ac-teams](https://github.com/ac8318740/ac-teams#readme)
+- [pi-speed](https://github.com/ac8318740/pi-speed#readme)
 
 ## npm release order
 
