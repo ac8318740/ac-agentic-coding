@@ -27,12 +27,14 @@ test('catalogs preserve plugin identities and the legacy Pi-only Claude entry', 
   }
 });
 
-test('Pi-only packages stay out of the Codex catalog and ac-teams has a native install route', () => {
-  assert.ok(!codex.plugins.some(({ name }) => ['ac-teams', 'sticky-prompt-line'].includes(name)));
-  assert.ok(!claude.plugins.some(({ name }) => name === 'ac-teams'));
+test('Pi-only packages stay out of the Codex catalog and have native install routes', () => {
+  assert.ok(!codex.plugins.some(({ name }) => ['ac-teams', 'pi-speed', 'sticky-prompt-line'].includes(name)));
   const readme = read('README.md');
-  assert.ok(readme.includes('https://github.com/ac8318740/ac-teams'));
-  assert.ok(readme.includes('pi install npm:ac-teams'));
+  for (const name of ['ac-teams', 'pi-speed']) {
+    assert.ok(!claude.plugins.some((plugin) => plugin.name === name));
+    assert.ok(readme.includes(`https://github.com/ac8318740/${name}`));
+    assert.ok(readme.includes(`pi install npm:${name}`));
+  }
   for (const name of ['acstack', 'open-designer', 'agentic-retro']) {
     assert.ok(readme.includes(`/plugin install ${name}@ac-agentic-coding`));
     assert.ok(readme.includes(`codex plugin add ${name}@ac-agentic-coding`));
